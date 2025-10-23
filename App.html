@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlay - Your Ultimate Fitness & Sports Community</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+        }
+        .glass-card {
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-button {
+            box-shadow: 0 0 5px #4f46e5, 0 0 15px #4f46e5, 0 0 25px #ec4899;
+        }
+        .choice-card {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .choice-card:hover {
+            transform: translateY(-10px);
+            border-color: #4f46e5;
+        }
+        .animated-gallery-item {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .animated-gallery-item:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .hero-slide {
+            transition: opacity 1.5s ease-in-out;
+        }
+        .validation-error {
+            color: #ef4444; /* Tailwind red-500 */
+            font-size: 0.875rem; /* sm text size */
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto px-6 py-2 relative flex justify-center items-center">
+            <a href="#" class="inline-flex items-center text-3xl font-bold gradient-text">
+                <svg class="w-9 h-9 mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4f46e5"></stop>
+                            <stop offset="100%" style="stop-color:#ec4899"></stop>
+                        </linearGradient>
+                    </defs>
+                    <path d="M20.88 7.33L13.12 2.25C12.42 1.8 11.58 1.8 10.88 2.25L3.12 7.33C2.42 7.78 2 8.59 2 9.44V14.56C2 15.41 2.42 16.22 3.12 16.67L10.88 21.75C11.58 22.2 12.42 22.2 13.12 21.75L20.88 16.67C21.58 16.22 22 15.41 22 14.56V9.44C22 8.59 21.58 7.78 20.88 7.33ZM10 11V8L14 10L10 12V15L14 13L16 14.5" stroke="url(#iconGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>FitPlay</span>
+            </a>
+            <div class="absolute right-6 top-1/2 -translate-y-1/2 flex items-center gap-4">
+                 <div id="auth-buttons" class="flex items-center gap-4">
+                     <a href="#" id="login-btn" class="bg-indigo-600 text-white font-semibold py-2 px-5 rounded-full hover:bg-indigo-700 transition-all duration-300">Login</a>
+                     <a href="#" id="signup-btn" class="hidden sm:block text-white font-semibold py-2 px-5 rounded-full border border-gray-700 hover:bg-gray-800 transition-colors duration-300">Sign Up</a>
+                 </div>
+                 
+                 <div id="profile-section" class="hidden relative">
+                    <a href="#" id="profile-btn" class="flex items-center justify-center w-10 h-10 bg-pink-600 rounded-full hover:ring-2 hover:ring-pink-400 transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </a>
+                    
+                    <div id="profile-menu" class="hidden absolute top-12 right-0 bg-gray-800 rounded-lg shadow-lg w-40 glass-card z-50 overflow-hidden">
+                        
+                        <a href="connect.html" id="connect-btn" class="block w-full text-left px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200 border-b border-gray-700/50">
+                            Connect
+                        </a>
+                        
+                        <a href="#" id="logout-btn" class="block w-full text-left px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="fixed top-[61px] left-0 right-0 z-40 bg-black/30 backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4 flex justify-center items-center relative">
+            
+            <button class="md:hidden absolute left-6 top-1/2 -translate-y-1/2" id="menu-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+            
+            <div class="hidden md:flex">
+                <nav class="flex space-x-8 items-center">
+                    <a href="#concept" class="text-gray-300 hover:text-white transition-colors duration-300">Concept</a>
+                    <a href="#choose-path" class="text-gray-300 hover:text-white transition-colors duration-300">Choose Path</a>
+                    <a href="leaderboard.html" class="text-gray-300 hover:text-white transition-colors duration-300">Leaderboard</a>
+                    <a href="#community" class="text-gray-300 hover:text-white transition-colors duration-300">Community</a>
+                    <a href="#monetization" class="text-gray-300 hover:text-white transition-colors duration-300">Monetization</a>
+                </nav>
+            </div>
+
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 bg-black/50 backdrop-blur-md">
+            <a href="#concept" class="block py-2 text-gray-300 hover:text-white">Concept</a>
+            <a href="#choose-path" class="block py-2 text-gray-300 hover:text-white">Choose Path</a>
+            <a href="leaderboard.html" class="block py-2 text-gray-300 hover:text-white">Leaderboard</a>
+            <a href="#community" class="block py-2 text-gray-300 hover:text-white">Community</a>
+            <a href="#monetization" class="block py-2 text-gray-300 hover:text-white">Monetization</a>
+            <a href="#" id="mobile-signup-btn" class="block py-2 mt-2 text-center bg-gray-700 text-white font-semibold rounded-full hover:bg-gray-600 transition-all duration-300">Sign Up</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative w-full h-screen overflow-hidden">
+            <div id="slideshow-container" class="absolute inset-0">
+                </div>
+            <div class="absolute inset-0 bg-black/60"></div>
+            <div class="relative z-10 flex flex-col justify-center items-center h-full text-center text-white p-6">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+                    <span class="gradient-text">Merge</span> Your Fitness & Social Life
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    FitPlay is your all-in-one app to track workouts, join sports matches, and stay motivated with a gamified community experience. It’s where fitness meets fun.
+                </p>
+                <a href="#concept" class="w-full sm:w-auto bg-indigo-600 font-semibold py-3 px-8 rounded-full hover:bg-indigo-700 transition-all duration-300 glow-button">
+                    Learn More
+                </a>
+            </div>
+        </section>
+
+        <div class="container mx-auto px-6">
+            <section id="concept" class="py-20">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card p-6 rounded-2xl text-left">
+                        <h3 class="font-bold text-xl mb-2 flex items-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2 text-pink-500"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>Stay Fit</h3>
+                        <p class="text-gray-400">Track workouts, join challenges, and get nutrition advice tailored to you.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-left">
+                        <h3 class="font-bold text-xl mb-2 flex items-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2 text-indigo-500"><path d="M17.28 9.04a5 5 0 1 0-10.56 0A5 5 0 1 0 17.28 9.04z"></path><path d="M17.28 9.04a5 5 0 1 1-10.56 0A5 5 0 1 1 17.28 9.04zM12 19.5c-3.33-2-5-5.5-5-8.5a5 5 0 0 1 10 0c0 3-1.67 6.5-5 8.5z"></path><circle cx="12" cy="9" r="1.5"></circle></svg>Stay Active Socially</h3>
+                        <p class="text-gray-400">Find sports matches, train skills, and connect with teammates.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl text-left">
+                        <h3 class="font-bold text-xl mb-2 flex items-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2 text-teal-500"><path d="m15.47 13.9-2.47 2.47"></path><path d="M13 18.11a5.002 5.002 0 0 1-8.1-5.41l.2-.42"></path><path d="m9.32 7.5-2.47-2.47"></path><path d="M11 5.89a5.002 5.002 0 0 1 8.1 5.41l-.2.42"></path><path d="M13.2 11.2a2.5 2.5 0 1 1 3.53 3.53l-3.53-3.53"></path><path d="M10.8 12.8a2.5 2.5 0 1 1-3.53-3.53l3.53 3.53"></path></svg>Stay Motivated</h3>
+                        <p class="text-gray-400">Gamification, leaderboards, and community sharing to keep you going.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="choose-path" class="py-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold">How Will You <span class="gradient-text">Play Today?</span></h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">Select your focus. Will you be hitting the gym or hitting the field?</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <a href="AppFitness.html" class="choice-card group glass-card p-8 rounded-2xl text-center border-2 border-transparent hover:border-pink-500">
+                        <div class="flex justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-16 h-16 text-pink-500 group-hover:scale-110 transition-transform"><path d="M3 12h5l2.5-9 2.5 18L16 6h5"></path></svg>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-3 text-white">Fitness Zone</h3>
+                        <p class="text-gray-400 mb-6">Focus on personal growth with structured workouts, daily challenges, and progress tracking.</p>
+                        <span class="font-semibold text-pink-400 group-hover:underline">Explore Workouts &rarr;</span>
+                    </a>
+                    <a href="AppSports.html" class="choice-card group glass-card p-8 rounded-2xl text-center border-2 border-transparent hover:border-indigo-500">
+                         <div class="flex justify-center mb-4">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-16 h-16 text-indigo-500 group-hover:scale-110 transition-transform"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                         </div>
+                        <h3 class="text-3xl font-bold mb-3 text-white">Sports Zone</h3>
+                        <p class="text-gray-400 mb-6">Connect with the community by joining local matches, training with teams, and climbing the ranks.</p>
+                        <span class="font-semibold text-indigo-400 group-hover:underline">Explore Games &rarr;</span>
+                    </a>
+                </div>
+            </section>
+
+            <section id="flow" class="py-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold">App <span class="gradient-text">Screen Flow</span></h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">Visualizing the navigation path through the app's core features.</p>
+                </div>
+                <div class="space-y-8">
+                    <div class="text-center glass-card p-6 rounded-xl">
+                        <p class="text-lg font-semibold text-gray-300">
+                            Login / Sign-up → Onboarding → <span class="text-2xl font-bold text-indigo-400">Dashboard</span>
+                        </p>
+                        <p class="text-gray-500">From the dashboard, users can access all core features:</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="glass-card p-6 rounded-xl border-t-4 border-pink-500">
+                            <h3 class="text-xl font-bold mb-4 text-pink-400">Fitness Zone</h3>
+                            <ul class="space-y-2 text-gray-400">
+                                <li>→ Workout Library</li>
+                                <li>→ Daily Challenges</li>
+                                <li>→ Progress Tracker</li>
+                            </ul>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl border-t-4 border-teal-500">
+                            <h3 class="text-xl font-bold mb-4 text-teal-400">Sports Zone</h3>
+                            <ul class="space-y-2 text-gray-400">
+                                <li>→ Sports Categories</li>
+                                <li>→ Match Scheduler</li>
+                                <li>→ Team Chat & Scoreboard</li>
+                            </ul>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl border-t-4 border-amber-500">
+                            <h3 class="text-xl font-bold mb-4 text-amber-400">Community Feed</h3>
+                            <ul class="space-y-2 text-gray-400">
+                                <li>→ View Posts</li>
+                                <li>→ Add Comments</li>
+                                <li>→ Give Likes</li>
+                            </ul>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl border-t-4 border-green-500">
+                            <h3 class="text-xl font-bold mb-4 text-green-400">Health & Nutrition</h3>
+                            <ul class="space-y-2 text-gray-400">
+                                <li>→ View Meal Plans</li>
+                                <li>→ Use Water Tracker</li>
+                            </ul>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl border-t-4 border-gray-500 col-span-1 md:col-span-2 lg:col-span-1">
+                            <h3 class="text-xl font-bold mb-4 text-gray-400">Profile</h3>
+                            <ul class="space-y-2 text-gray-400">
+                                <li>→ View Stats</li>
+                                <li>→ See Achievements</li>
+                                <li>→ Adjust Settings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="community" class="py-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold">Connect with a <span class="gradient-text">Global Community</span></h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">Fitness has no borders. Join challenges, form virtual teams, and share your journey with FitPlay users worldwide.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass-card p-8 rounded-xl text-center">
+                        <h3 class="text-2xl font-bold mb-3">Global Leaderboards</h3>
+                        <p class="text-gray-400">See how you rank against users from different countries in weekly and monthly fitness challenges.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-xl text-center">
+                        <h3 class="text-2xl font-bold mb-3">Virtual Teams</h3>
+                        <p class="text-gray-400">Partner up with members from other parts of the world for team-based goals and international events.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-xl text-center">
+                        <h3 class="text-2xl font-bold mb-3">Cultural Exchange</h3>
+                        <p class="text-gray-400">Share local sports, fitness trends, and healthy recipes with a diverse international community.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="monetization" class="py-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold">Future <span class="gradient-text">Monetization</span></h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl mx-auto">Sustainable models to support the app's growth and development.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass-card p-8 rounded-xl text-center">
+                        <h3 class="text-2xl font-bold mb-3">Freemium Model</h3>
+                        <p class="text-gray-400">Basic features are free. Premium subscriptions unlock advanced workout plans, unlimited match creation, and in-depth analytics.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-xl text-center">
+                        <h3 class="text-2xl font-bold mb-3">Event Ticketing</h3>
+                        <p class="text-gray-400">Partnerships for hosting larger tournaments or paid sports events, with ticket sales managed directly through the app.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-xl text-center">
+                        <h3 class="text-2xl font-bold mb-3">Brand Partnerships</h3>
+                        <p class="text-gray-400">Collaborate with sports equipment brands, gyms, and nutrition companies for targeted advertising or exclusive member discounts.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <div id="login-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex justify-center items-center p-4">
+        <div class="glass-card rounded-2xl p-8 w-full max-w-md relative">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <h2 class="text-3xl font-bold text-center mb-2 gradient-text">Welcome Back</h2>
+            <p class="text-center text-gray-400 mb-6">Login to continue your journey.</p>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="email" class="block text-gray-400 mb-2">Email</label>
+                    <input type="email" id="email" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="you@example.com">
+                    <p id="login-email-error" class="validation-error hidden">Email is required.</p>
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-400 mb-2">Password</label>
+                    <input type="password" id="password" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="••••••••">
+                    <p id="login-password-error" class="validation-error hidden">Password is required.</p>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-3 px-8 rounded-full hover:bg-indigo-700 transition-all duration-300 glow-button">
+                    Login
+                </button>
+            </form>
+            <p class="text-center text-gray-500 mt-6">
+                Don't have an account? <a href="#" id="switch-to-signup" class="text-indigo-400 hover:underline">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex justify-center items-center p-4">
+        <div class="glass-card rounded-2xl p-8 w-full max-w-md relative">
+            <button id="close-signup-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <h2 class="text-3xl font-bold text-center mb-2 gradient-text">Create Account</h2>
+            <p class="text-center text-gray-400 mb-6">Join FitPlay and start your journey.</p>
+            <form id="signup-form">
+                <div class="mb-4">
+                    <label for="signup-email" class="block text-gray-400 mb-2">Email</label>
+                    <input type="email" id="signup-email" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="you@example.com">
+                    <p id="signup-email-error" class="validation-error hidden">Email is required.</p>
+                </div>
+                 <div class="mb-4">
+                    <label for="signup-password" class="block text-gray-400 mb-2">Password</label>
+                    <input type="password" id="signup-password" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="••••••••">
+                    <p id="signup-password-error" class="validation-error hidden">Password must be at least 6 characters.</p>
+                </div>
+                <div class="mb-6">
+                    <label for="confirm-password" class="block text-gray-400 mb-2">Confirm Password</label>
+                    <input type="password" id="confirm-password" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="••••••••">
+                    <p id="confirm-password-error" class="validation-error hidden">Passwords do not match.</p>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-3 px-8 rounded-full hover:bg-indigo-700 transition-all duration-300 glow-button">
+                    Sign Up
+                </button>
+            </form>
+            <p class="text-center text-gray-500 mt-6">
+                Already have an account? <a href="#" id="switch-to-login" class="text-indigo-400 hover:underline">Log In</a>
+            </p>
+        </div>
+    </div>
+
+
+    <footer class="border-t border-gray-800 mt-20">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+            <p>&copy; 2025 FitPlay. All rights reserved. A conceptual design.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Authentication Elements ---
+            const authButtons = document.getElementById('auth-buttons'); 
+            const profileSection = document.getElementById('profile-section');
+            const profileBtn = document.getElementById('profile-btn');
+            const profileMenu = document.getElementById('profile-menu');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            // --- Modal Elements ---
+            const loginModal = document.getElementById('login-modal');
+            const signupModal = document.getElementById('signup-modal');
+            const loginBtn = document.getElementById('login-btn');
+            const signupBtn = document.getElementById('signup-btn');
+            const mobileSignupBtn = document.getElementById('mobile-signup-btn');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const closeSignupModalBtn = document.getElementById('close-signup-modal-btn');
+            const switchToSignup = document.getElementById('switch-to-signup');
+            const switchToLogin = document.getElementById('switch-to-login');
+
+            // --- Mobile Menu Elements ---
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- Slideshow Elements ---
+            const slideshowContainer = document.getElementById('slideshow-container');
+            const images = [
+                'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1975&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1512412100385-28c46a6f1165?q=80&w=2070&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1511994294229-bf8522e88a3b?q=80&w=2070&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=2070&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop',
+                'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop'
+            ];
+            let currentSlide = 0;
+
+
+            // --- Authentication Functions ---
+
+            // FUNCTION: Show profile icon, hide auth buttons, save state
+            const handleAuthSuccess = () => {
+                authButtons.classList.add('hidden');
+                profileSection.classList.remove('hidden');
+                localStorage.setItem('isLoggedIn', 'true'); // Persist login
+            };
+
+            // FUNCTION: Show auth buttons, hide profile icon, clear state
+            const handleLogout = () => {
+                authButtons.classList.remove('hidden');
+                profileSection.classList.add('hidden');
+                profileMenu.classList.add('hidden'); // Ensure menu is hidden
+                localStorage.removeItem('isLoggedIn'); // Clear login state
+            };
+            
+            // Check login state on page load
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                handleAuthSuccess();
+            }
+
+
+            // --- Slideshow Functionality ---
+            if (slideshowContainer) {
+                images.forEach((src, index) => {
+                    const slide = document.createElement('div');
+                    slide.className = 'hero-slide absolute inset-0 bg-cover bg-center opacity-0';
+                    slide.style.backgroundImage = `url(${src})`;
+                    if (index === 0) {
+                        slide.style.opacity = 1;
+                    }
+                    slideshowContainer.appendChild(slide);
+                });
+
+                const slides = slideshowContainer.querySelectorAll('.hero-slide');
+
+                setInterval(() => {
+                    slides[currentSlide].style.opacity = 0;
+                    currentSlide = (currentSlide + 1) % images.length;
+                    slides[currentSlide].style.opacity = 1;
+                }, 5000); // Change slide every 5 seconds
+            }
+
+            // --- Mobile menu toggle ---
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // --- Modal Open/Close Functions ---
+            const openLoginModal = () => loginModal.classList.remove('hidden');
+            const closeLoginModal = () => loginModal.classList.add('hidden');
+            const openSignupModal = () => signupModal.classList.remove('hidden');
+            const closeSignupModal = () => signupModal.classList.add('hidden');
+            
+            // Event listeners for modal toggles 
+            loginBtn.addEventListener('click', (e) => { e.preventDefault(); openLoginModal(); });
+            signupBtn.addEventListener('click', (e) => { e.preventDefault(); openSignupModal(); });
+            mobileSignupBtn.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                mobileMenu.classList.add('hidden'); 
+                openSignupModal(); 
+            });
+            closeModalBtn.addEventListener('click', closeLoginModal);
+            closeSignupModalBtn.addEventListener('click', closeSignupModal);
+            loginModal.addEventListener('click', (e) => { if (e.target === loginModal) closeLoginModal(); });
+            signupModal.addEventListener('click', (e) => { if (e.target === signupModal) closeSignupModal(); });
+            switchToSignup.addEventListener('click', (e) => { e.preventDefault(); closeLoginModal(); openSignupModal(); });
+            switchToLogin.addEventListener('click', (e) => { e.preventDefault(); closeSignupModal(); openLoginModal(); });
+
+            // Close mobile menu when a nav link is clicked
+            const mobileLinks = mobileMenu.getElementsByTagName('a');
+            for (let link of mobileLinks) {
+                link.addEventListener('click', () => {
+                    if(!link.id.includes('signup')){ 
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            }
+
+            // --- Profile Dropdown Logic ---
+            profileBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                profileMenu.classList.toggle('hidden');
+            });
+
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                handleLogout();
+            });
+
+            // Close dropdown when clicking outside
+            window.addEventListener('click', (e) => {
+                if (!profileSection.contains(e.target)) {
+                    profileMenu.classList.add('hidden');
+                }
+            });
+
+            // --- Authentication and Validation Logic ---
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+
+            // Helper function to show error
+            const showError = (elementId, message) => {
+                const errorElement = document.getElementById(elementId);
+                errorElement.textContent = message;
+                errorElement.classList.remove('hidden');
+                document.getElementById(elementId.replace('-error', '')).classList.add('border-red-500');
+            };
+
+            // Helper function to hide error
+            const hideError = (elementId) => {
+                document.getElementById(elementId).classList.add('hidden');
+                document.getElementById(elementId.replace('-error', '')).classList.remove('border-red-500');
+            };
+
+            // Login Validation
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('email');
+                const password = document.getElementById('password');
+
+                hideError('login-email-error');
+                hideError('login-password-error');
+
+                if (email.value.trim() === '') {
+                    showError('login-email-error', 'Email is required.');
+                    return; 
+                }
+                if (password.value.trim() === '') {
+                    showError('login-password-error', 'Password is required.');
+                    return; 
+                }
+                
+                // If validation passes (simulated success)
+                closeLoginModal();
+                handleAuthSuccess(); // <-- This now saves to localStorage
+                
+                email.value = '';
+                password.value = '';
+            });
+
+            // Sign Up Validation
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('signup-email');
+                const password = document.getElementById('signup-password');
+                const confirmPassword = document.getElementById('confirm-password');
+                let validationFailed = false;
+
+                hideError('signup-email-error');
+                hideError('signup-password-error');
+                hideError('confirm-password-error');
+
+                if (email.value.trim() === '') {
+                    showError('signup-email-error', 'Email is required.');
+                    validationFailed = true;
+                }
+                if (password.value.length < 6) {
+                    showError('signup-password-error', 'Password must be at least 6 characters.');
+                    validationFailed = true;
+                }
+                if (password.value !== confirmPassword.value) {
+                    showError('confirm-password-error', 'Passwords do not match.');
+                    validationFailed = true;
+                }
+                
+                if (validationFailed) {
+                    return; // Stop submission if validation failed
+                }
+                
+                // If validation passes (simulated success)
+                closeSignupModal();
+                handleAuthSuccess(); // <-- This now saves to localStorage
+
+                email.value = '';
+                password.value = '';
+                confirmPassword.value = '';
+            });
+        });
+    </script>
+</body>
+</html>
