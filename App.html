@@ -79,16 +79,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
                     </a>
-                    
-                    <div id="profile-menu" class="hidden absolute top-12 right-0 bg-gray-800 rounded-lg shadow-lg w-40 glass-card z-50 overflow-hidden">
-                        
-                        <a href="connect.html" id="connect-btn" class="block w-full text-left px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200 border-b border-gray-700/50">
-                            Connect
-                        </a>
-                        
-                        <a href="#" id="logout-btn" class="block w-full text-left px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-200">
-                            Logout
-                        </a>
+                    <div id="profile-menu" class="hidden absolute top-12 right-0 bg-gray-800 border border-gray-700 rounded-lg shadow-lg w-40 glass-card z-50">
+                        <a href="#" id="logout-btn" class="block w-full text-left px-4 py-3 text-gray-300 hover:bg-gray-700 hover:text-white rounded-lg transition-colors duration-200">Logout</a>
                     </div>
                 </div>
             </div>
@@ -414,7 +406,7 @@
                 localStorage.removeItem('isLoggedIn'); // Clear login state
             };
             
-            // Check login state on page load
+            // *** NEW: Check login state on page load ***
             if (localStorage.getItem('isLoggedIn') === 'true') {
                 handleAuthSuccess();
             }
