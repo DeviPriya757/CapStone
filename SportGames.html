@@ -8,6 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBhadHXbGuYYkE35aeNVQ-F9HTOngDn0H4&libraries=routes&v=weekly&callback=initMap" defer></script>
+
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -24,11 +27,17 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        
+        /* 2. STYLE FOR THE MAP (INSIDE THE MODAL) */
+        #map {
+            height: 60vh; /* 60% of the viewport height */
+            width: 100%;
+            background-color: #333; /* Placeholder background */
+        }
     </style>
 </head>
 <body class="antialiased">
 
-    <!-- App Name Bar -->
     <div class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-gray-800">
         <div class="container mx-auto px-6 py-2 relative flex justify-center items-center">
             <a href="App.html" class="inline-flex items-center text-3xl font-bold gradient-text">
@@ -61,42 +70,190 @@
 
         <section class="py-20">
             <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <!-- Cycling -->
+                
                 <div class="glass-card p-8 rounded-2xl border-t-4 border-yellow-500">
                     <h3 class="text-2xl font-bold mb-4">Cycling Routes</h3>
-                    <p class="text-gray-400 mb-4">Discover and join scenic cycling routes, from city tours to mountain trails.</p>
-                    <a href="#" class="font-semibold text-yellow-400 hover:underline">Find a Route &rarr;</a>
+                    <p class="text-gray-400 mb-6">Find a route for your next ride.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="cycle-start" class="block text-sm font-medium text-gray-300 mb-1">Start</label>
+                            <input type="text" id="cycle-start" class="route-start w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Your starting point...">
+                        </div>
+                        <div>
+                            <label for="cycle-end" class="block text-sm font-medium text-gray-300 mb-1">End</label>
+                            <input type="text" id="cycle-end" class="route-end w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Your destination...">
+                        </div>
+                        <button class="find-route-btn w-full bg-yellow-500 text-black font-semibold py-3 px-5 rounded-lg hover:bg-yellow-600 transition-colors" data-mode="BICYCLING">Find Cycling Route</button>
+                    </div>
                 </div>
-                <!-- Trekking -->
+
                 <div class="glass-card p-8 rounded-2xl border-t-4 border-green-500">
                     <h3 class="text-2xl font-bold mb-4">Trekking Expeditions</h3>
-                    <p class="text-gray-400 mb-4">Find guided treks and connect with fellow hikers for your next adventure.</p>
-                    <a href="#" class="font-semibold text-green-400 hover:underline">Explore Treks &rarr;</a>
+                    <p class="text-gray-400 mb-6">Find a walking path for your next hike.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="trek-start" class="block text-sm font-medium text-gray-300 mb-1">Start</label>
+                            <input type="text" id="trek-start" class="route-start w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Your starting point...">
+                        </div>
+                        <div>
+                            <label for="trek-end" class="block text-sm font-medium text-gray-300 mb-1">End</label>
+                            <input type="text" id="trek-end" class="route-end w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Your destination...">
+                        </div>
+                        <button class="find-route-btn w-full bg-green-500 text-black font-semibold py-3 px-5 rounded-lg hover:bg-green-600 transition-colors" data-mode="WALKING">Find Trekking Route</button>
+                    </div>
                 </div>
-                <!-- Yoga Sessions -->
-                <div class="glass-card p-8 rounded-2xl border-t-4 border-teal-500">
-                    <h3 class="text-2xl font-bold mb-4">Yoga Sessions</h3>
-                    <p class="text-gray-400 mb-4">Join group yoga classes, from relaxing Vinyasa flows to challenging hot yoga.</p>
-                    <a href="#" class="font-semibold text-teal-400 hover:underline">Find a Class &rarr;</a>
-                </div>
-                <!-- Running Clubs -->
+
                 <div class="glass-card p-8 rounded-2xl border-t-4 border-orange-500">
                     <h3 class="text-2xl font-bold mb-4">Running Clubs</h3>
-                    <p class="text-gray-400 mb-4">Connect with local runners for group runs, marathon training, and trail challenges.</p>
-                    <a href="#" class="font-semibold text-orange-400 hover:underline">Join a Club &rarr;</a>
+                    <p class="text-gray-400 mb-6">Find a walking/running route.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="run-start" class="block text-sm font-medium text-gray-300 mb-1">Start</label>
+                            <input type="text" id="run-start" class="route-start w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Your starting point...">
+                        </div>
+                        <div>
+                            <label for="run-end" class="block text-sm font-medium text-gray-300 mb-1">End</label>
+                            <input type="text" id="run-end" class="route-end w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="e.g., 'Park near me'">
+                        </div>
+                        <button class="find-route-btn w-full bg-orange-500 text-black font-semibold py-3 px-5 rounded-lg hover:bg-orange-600 transition-colors" data-mode="WALKING">Find Running Route</button>
+                    </div>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
     <footer class="border-t border-gray-800 mt-20">
         <div class="container mx-auto px-6 py-6 text-center text-gray-500">
             <p>&copy; 2025 FitPlay. All rights reserved. A conceptual design.</p>
         </div>
     </footer>
 
+    <div id="map-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div id="map-modal-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        
+        <div class="glass-card rounded-2xl w-full max-w-4xl relative z-10 overflow-hidden">
+            <div class="p-4 flex justify-between items-center border-b border-white/10">
+                <h3 id="map-modal-title" class="text-xl font-bold gradient-text">Your Route</h3>
+                <button id="close-map-modal-btn" class="text-gray-400 hover:text-white p-2 bg-white/5 hover:bg-white/10 rounded-full transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="w-full bg-gray-800">
+                <div id="map"></div> </div>
+        </div>
+    </div>
+
+
+    <script>
+        let map;
+        let directionsService;
+        let directionsRenderer;
+
+        // This function is called by the Google script tag when it finishes loading
+        function initMap() {
+            directionsService = new google.maps.DirectionsService();
+            directionsRenderer = new google.maps.DirectionsRenderer();
+            
+            const defaultCenter = { lat: 20.5937, lng: 78.9629 };
+
+            // Initialize the map inside the modal
+            map = new google.maps.Map(document.getElementById("map"), {
+                center: defaultCenter,
+                zoom: 5,
+                styles: [ // Dark mode styles
+                    { elementType: "geometry", stylers: [{ color: "#242f3e" }] },
+                    { elementType: "labels.text.stroke", stylers: [{ color: "#242f3e" }] },
+                    { elementType: "labels.text.fill", stylers: [{ color: "#746855" }] },
+                    { featureType: "administrative.locality", elementType: "labels.text.fill", stylers: [{ color: "#d59563" }] },
+                    { featureType: "poi", elementType: "labels.text.fill", stylers: [{ color: "#d59563" }] },
+                    { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#263c3f" }] },
+                    { featureType: "poi.park", elementType: "labels.text.fill", stylers: [{ color: "#6b9a76" }] },
+                    { featureType: "road", elementType: "geometry", stylers: [{ color: "#38414e" }] },
+                    { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#212a37" }] },
+                    { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#9ca5b3" }] },
+                    { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#746855" }] },
+                    { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#1f2835" }] },
+                    { featureType: "road.highway", elementType: "labels.text.fill", stylers: [{ color: "#f3d19c" }] },
+                    { featureType: "transit", elementType: "geometry", stylers: [{ color: "#2f3948" }] },
+                    { featureType: "transit.station", elementType: "labels.text.fill", stylers: [{ color: "#d59563" }] },
+                    { featureType: "water", elementType: "geometry", stylers: [{ color: "#17263c" }] },
+                    { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#515c6d" }] },
+                    { featureType: "water", elementType: "labels.text.stroke", stylers: [{ color: "#17263c" }] },
+                ],
+            });
+
+            directionsRenderer.setMap(map);
+        }
+
+        function calculateAndDisplayRoute(start, end, travelMode) {
+            if (!start || !end) {
+                alert("Please enter both a start and end location.");
+                return;
+            }
+
+            // Show the modal *before* calculating the route
+            openMapModal();
+
+            const request = {
+                origin: start,
+                destination: end,
+                travelMode: travelMode // Use the mode from the button (e.g., 'BICYCLING', 'WALKING')
+            };
+
+            directionsService.route(request, (result, status) => {
+                if (status == 'OK') {
+                    directionsRenderer.setDirections(result);
+                } else {
+                    window.alert("Directions request failed: " + status);
+                    closeMapModal(); // Close modal if route fails
+                }
+            });
+        }
+
+        // --- New Modal Functions ---
+        const mapModal = document.getElementById('map-modal');
+        const mapModalBackdrop = document.getElementById('map-modal-backdrop');
+        const closeMapModalBtn = document.getElementById('close-map-modal-btn');
+
+        function openMapModal() {
+            mapModal.classList.remove('hidden');
+        }
+
+        function closeMapModal() {
+            mapModal.classList.add('hidden');
+            // Optional: Clear previous route from the map
+            directionsRenderer.setDirections({ routes: [] });
+            // Reset map to center
+            map.setCenter({ lat: 20.5937, lng: 78.9629 });
+            map.setZoom(5);
+        }
+
+        // Add listeners to close the modal
+        closeMapModalBtn.addEventListener('click', closeMapModal);
+        mapModalBackdrop.addEventListener('click', closeMapModal);
+
+        // --- New Event Listener for all "Find Route" buttons ---
+        document.addEventListener('click', function(e) {
+            // Check if the clicked element has the 'find-route-btn' class
+            if (e.target.classList.contains('find-route-btn')) {
+                // Find the parent card
+                const card = e.target.closest('.glass-card');
+                
+                // Find the inputs *within* that card
+                const startInput = card.querySelector('.route-start');
+                const endInput = card.querySelector('.route-end');
+                
+                const start = startInput.value;
+                const end = endInput.value;
+                const mode = e.target.dataset.mode; // Get travel mode from data-mode attribute
+                
+                calculateAndDisplayRoute(start, end, mode);
+            }
+        });
+
+    </script>
 </body>
 </html>
-

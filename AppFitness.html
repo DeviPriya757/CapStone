@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitPlay - Workout Library</title>
+    <title>FitPlay - Fitness Zone</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,10 +23,6 @@
             background: linear-gradient(90deg, #4f46e5, #ec4899);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-        }
-        .exercise-link {
-            transition: color 0.2s ease-in-out;
-            cursor: pointer;
         }
     </style>
 </head>
@@ -50,223 +46,49 @@
     </div>
     
     <main class="container mx-auto px-6 pt-24">
-        <section id="library-hero">
+        <section id="fitness-hero">
             <div class="text-center">
                 <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
-                    Workout <span class="gradient-text">Library</span>
+                    <span class="gradient-text">Fitness</span> Zone
                 </h1>
                 <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
-                    Browse 100+ exercises categorized by muscle group to build your perfect workout.
+                    Your personal hub for workouts, challenges, and tracking your progress.
                 </p>
-                <a href="AppFitness.html" class="inline-block mt-8 text-indigo-400 hover:underline">&larr; Back to Fitness Zone</a>
+                <a href="App.html" class="inline-block mt-8 text-indigo-400 hover:underline">&larr; Back to Home</a>
             </div>
         </section>
 
-        <section class="py-20 space-y-12">
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-pink-500 pl-4">Chest</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="VmB1G1K7v94">Barbell Bench Press</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="_Y2fINlF-g8">Dumbbell Bench Press</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="SrqOu55lrYU">Incline Bench Press</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="LktGPgOo0sQ">Decline Bench Press</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="bt5b9x9N0KU">Push-ups</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="c3ZGl4pAWi4">Chest Dips</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="taI4XduLpTk">Cable Crossover</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="Q-H3n1aQvJg">Dumbbell Flyes</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="1-a0-6GAyG0">Incline Dumbbell Flyes</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="v-a3nBs-Fm8">Machine Chest Press</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="0-H-1Wc20nw">Pec Deck Machine</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="kG2_y9g3roc">Svend Press</a></li>
-                </ul>
-            </div>
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-indigo-500 pl-4">Back</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="1nRRlk6264I">Deadlift</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="p-0dFdnI-9s">Pull-ups</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="FSHsUi-V-3c">Chin-ups</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="T3N-TO4reLQ">Bent-over Rows</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="KjKNYg4-Gxs">T-Bar Rows</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="A4-Qo-o-h8g">Seated Cable Rows</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="p-kS5gfnFfU">Lat Pulldowns</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="PgpQ4-j1YaA">Single-Arm Dumbbell Rows</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="Zg9Jd0bde-s">Good Mornings</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="v-n0nhyq0sI">Back Extensions</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="kL5S-a2d6Gg">Renegade Rows</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="0Po47vvj9g4">Face Pulls</a></li>
-                </ul>
-            </div>
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-teal-500 pl-4">Legs</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="bEv6CCg2BC8">Barbell Squats</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="3a-o1tq9vhw">Goblet Squats</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="uYibmgqc-dc">Front Squats</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="CO-ZlFQYdYg">Lunges</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="IcNq-fL8Nkc">Leg Press</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="o3-kL-i-Yjw">Romanian Deadlifts</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="gVlpBQSml-8">Leg Curls</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="YyvSfVjQNWU">Leg Extensions</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="z-1gQOcfIqg">Calf Raises</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="A-cFYWvaHr0">Box Jumps</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="fS-8-5g5QOk">Bulgarian Split Squats</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="3fD-0-s-g98">Hip Thrusts</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="Sjd-AWPRfKk">Step-ups</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="dAP520QNT2s">Pistol Squats</a></li>
-                </ul>
-            </div>
-             <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-yellow-500 pl-4">Shoulders</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="W56-2aVE-fQ">Overhead Press (Barbell)</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="qEwKCR5-LhQ">Seated Dumbbell Press</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="XkZuGA-NfR4">Arnold Press</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="3VcKaXpzqRo">Lateral Raises</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="s-t0N-4n-oA">Front Raises</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="lYmG3A2o6yY">Bent-over Reverse Flyes</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="2N3R-i3I_A4">Upright Rows</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="0Po47vvj9g4">Face Pulls</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="hX-0ZEq2-Ok">Shrugs (Barbell/Dumbbell)</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="5feryD-lJAI">Pike Push-ups</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="1-tYl-yYm9I">Handstand Push-ups</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="P9sGuS-sP-w">Landmine Press</a></li>
-                </ul>
-            </div>
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-red-500 pl-4">Arms (Biceps & Triceps)</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="GAdyA-u-k9c">Bicep Curls (Barbell)</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="zC3nLH3RGiA">Dumbbell Hammer Curls</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="0326dyf-coo">Concentration Curls</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="fngi1GWea-0">Preacher Curls</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="Y-P-IWE-Aso">Cable Curls</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="FSHsUi-V-3c">Chin-ups</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="6M-A6O-X8vw">Tricep Dips</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="d_KZxkY_0cM">Skull Crushers</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="3s-sWc2dYjQ">Tricep Pushdowns</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="2-LAMcpW1sU">Overhead Tricep Extensions</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="cXbSJ4n-k0E">Close-Grip Bench Press</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="J0DnG1_S-vI">Diamond Push-ups</a></li>
-                </ul>
-            </div>
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-green-500 pl-4">Core</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="pSHjTRCQxIw">Plank</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="YpA-S-e9fS0">Crunches</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="1wVAdfmvfps">Leg Raises</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="s1EMrSzs-0A">Russian Twists</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="GzciHnJ-zRI">Bicycle Crunches</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="nJ8Tq-NnPvQ">Hanging Knee Raises</a></li>
-                    <li><a classa="exercise-link hover:text-white hover:underline" data-video-id="9-K9w9i6L2c">Ab Rollouts</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="8fPFe-kP_nc">Side Plank</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="sVw0q-9qFqU">V-Ups</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="cnyTQDSE88k">Mountain Climbers</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="J8Vd-tq9sDY">Flutter Kicks</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="B1mYHXq0hBY">Hollow Body Hold</a></li>
-                </ul>
-            </div>
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-purple-500 pl-4">Full Body & Cardio</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="U-1s2n-Gg98">Burpees</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="iSSAk4XCsZw">Jumping Jacks</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="QPf9q9A4oDM">High Knees</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="3-sE6SflYkQ">Kettlebell Swings</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="A-cFYWvaHr0">Box Jumps</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="n3cKqGvjNmA">Battle Ropes</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="202y2t-XvE0">Thrusters</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="4-oGnoBfYmI">Farmer's Walk</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="VtX3-1hw-eM">Clean and Jerk</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="L-Pc-A2Sq-0">Snatch</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="kQ-7o2x0D5I">Rowing Machine</a></li>
-                    <li><a class="exercise-link hover:text-white hover:underline" data-video-id="bumsF2-Fv5M">Running</a></li>
-                </ul>
+        <section class="py-20">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <a href="today.html" class="glass-card p-8 rounded-2xl border-t-4 border-pink-500 block hover:border-pink-400/50 transition-colors duration-300">
+                    <h3 class="text-2xl font-bold mb-4">Today's Workout</h3>
+                    <p class="text-gray-400 mb-4">Get your structured workout plan for today.</p>
+                    <span class="font-semibold text-pink-400 group-hover:text-white">Start Now &rarr;</span>
+                </a>
+
+                <a href="fitworkout.html" class="glass-card p-8 rounded-2xl block hover:border-gray-400/50 transition-colors duration-300">
+                    <h3 class="text-2xl font-bold mb-4">Workout Library</h3>
+                    <p class="text-gray-400 mb-4">Browse all exercises by muscle group.</p>
+                    <span class="font-semibold text-gray-400 group-hover:text-white">Explore Exercises &rarr;</span>
+                </a>
+                
+                <a href="fitchallenges.html" class="glass-card p-8 rounded-2xl block hover:border-gray-400/50 transition-colors duration-300">
+                    <h3 class="text-2xl font-bold mb-4">Daily Challenge</h3>
+                    <p class="text-gray-400 mb-4">A new mission every day. Click to see today's goal!</p>
+                    <span class="font-semibold text-gray-400 group-hover:text-white">Accept &rarr;</span>
+                </a>
+
             </div>
         </section>
+
     </main>
-
-    <div id="video-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex justify-center items-center p-4">
-        <div class="glass-card rounded-2xl p-4 w-full max-w-3xl relative">
-            <button id="close-video-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors z-10">
-                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-            <div style="position: relative; padding-bottom: 56.25%; /* 16:9 */ height: 0;">
-                <iframe id="video-iframe" 
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-                        src="" 
-                        title="YouTube video player"
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                </iframe>
-            </div>
-        </div>
-    </div>
-
 
     <footer class="border-t border-gray-800 mt-20">
         <div class="container mx-auto px-6 py-6 text-center text-gray-500">
             <p>&copy; 2025 FitPlay. All rights reserved. A conceptual design.</p>
         </div>
     </footer>
-
-    <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const videoModal = document.getElementById('video-modal');
-        const closeModalBtn = document.getElementById('close-video-modal-btn');
-        const videoIframe = document.getElementById('video-iframe');
-        
-        // Function to open the modal
-        const openModal = (videoId) => {
-            // Set src with autoplay for immediate playback
-            videoIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-            videoModal.classList.remove('hidden');
-        };
-
-        // Function to close the modal
-        const closeModal = () => {
-            // Set src to empty to stop the video from playing in the background
-            videoIframe.src = ''; 
-            videoModal.classList.add('hidden');
-        };
-
-        // Use event delegation on the body to catch clicks from any .exercise-link
-        document.body.addEventListener('click', (e) => {
-            // Find the closest ancestor that is an .exercise-link
-            const link = e.target.closest('.exercise-link');
-            
-            // Check if a link was clicked
-            if (link) {
-                e.preventDefault(); // Stop any default link behavior
-                const videoId = link.dataset.videoId;
-                
-                // IMPORTANT: Check if the videoId exists and is not an empty string
-                if (videoId) {
-                    openModal(videoId);
-                } else {
-                    // This will happen if data-video-id is missing or empty
-                    console.error('No video ID found for this exercise.');
-                    alert('Video not available for this exercise.');
-                }
-            }
-        });
-
-        // Add click listener for the close button
-        closeModalBtn.addEventListener('click', closeModal);
-
-        // Add click listener for the modal backdrop (to close when clicking outside the video)
-        videoModal.addEventListener('click', (e) => {
-            // If the clicked element is the modal background itself (not its children)
-            if (e.target === videoModal) {
-                closeModal();
-            }
-        });
-    });
-    </script>
 
 </body>
 </html>

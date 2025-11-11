@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlay - Today's Workout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+        }
+        .glass-card {
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-button {
+            box-shadow: 0 0 5px #4f46e5, 0 0 15px #4f46e5, 0 0 25px #ec4899;
+        }
+        /* Style for completed exercise */
+        .exercise-done span {
+            text-decoration: line-through;
+            color: #6b7280; /* gray-500 */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto px-6 py-2 relative flex justify-center items-center">
+            <a href="App.html" class="inline-flex items-center text-3xl font-bold gradient-text">
+                <svg class="w-9 h-9 mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4f46e5"></stop>
+                            <stop offset="100%" style="stop-color:#ec4899"></stop>
+                        </linearGradient>
+                    </defs>
+                    <path d="M20.88 7.33L13.12 2.25C12.42 1.8 11.58 1.8 10.88 2.25L3.12 7.33C2.42 7.78 2 8.59 2 9.44V14.56C2 15.41 2.42 16.22 3.12 16.67L10.88 21.75C11.58 22.2 12.42 22.2 13.12 21.75L20.88 16.67C21.58 16.22 22 15.41 22 14.56V9.44C22 8.59 21.58 7.78 20.88 7.33ZM10 11V8L14 10L10 12V15L14 13L16 14.5" stroke="url(#iconGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>FitPlay</span>
+            </a>
+            <a href="AppFitness.html" class="absolute left-6 top-1/2 -translate-y-1/2 text-indigo-400 hover:underline">&larr; Back to Fitness Zone</a>
+        </div>
+    </div>
+    
+    <main class="container mx-auto px-6 pt-24">
+        <section id="workout-hero" class="text-center mb-12">
+            <h1 id="workout-title" class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+                <span class="gradient-text">Today's Workout</span>
+            </h1>
+            <p id="workout-description" class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
+                Loading today's plan...
+            </p>
+        </section>
+
+        <section class="py-10 max-w-3xl mx-auto">
+            <div class="glass-card rounded-2xl">
+                <div class="p-6 border-b border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white">Rest Timer</h3>
+                        <p class="text-gray-400">Take a 60-second rest between sets.</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span id="timer-display" class="text-3xl font-bold text-pink-400">01:00</span>
+                        <button id="start-timer-btn" class="bg-pink-600 text-white font-semibold py-2 px-5 rounded-full hover:bg-pink-700 transition-colors">
+                            Start Rest
+                        </button>
+                    </div>
+                </div>
+
+                <ul id="exercise-list" class="divide-y divide-white/10">
+                    <li class="p-6 text-center text-gray-400">Loading exercises...</li>
+                </ul>
+
+                <div class="p-6 border-t border-white/10">
+                    <button id="complete-workout-btn" class="w-full bg-indigo-600 text-white font-semibold py-4 px-8 rounded-lg hover:bg-indigo-700 transition-all duration-300 glow-button">
+                        Mark Workout as Complete
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-gray-800 mt-20">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+            <p>&copy; 2025 FitPlay. All rights reserved. A conceptual design.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===================================
+        // WORKOUT DATABASE
+        // ===================================
+        const workoutDatabase = [
+            // Sunday (Day 0)
+            {
+                title: "Active Recovery or Rest Day",
+                description: "Listen to your body. Go for a light walk, stretch, or take a full rest day.",
+                exercises: [
+                    { name: "Light Walk", sets: 1, reps: "20-30 min" },
+                    { name: "Full Body Stretch", sets: 1, reps: "10-15 min" }
+                ]
+            },
+            // Monday (Day 1)
+            {
+                title: "Chest & Triceps",
+                description: "Focus on pushing movements to build your chest and triceps.",
+                exercises: [
+                    { name: "Push-ups", sets: 3, reps: "10-15" },
+                    { name: "Dumbbell Bench Press", sets: 3, reps: "8-12" },
+                    { name: "Incline Dumbbell Flyes", sets: 3, reps: "12-15" },
+                    { name: "Tricep Dips (on bench)", sets: 3, reps: "10-15" },
+                    { name: "Overhead Tricep Extensions", sets: 3, reps: "12-15" }
+                ]
+            },
+            // Tuesday (Day 2)
+            {
+                title: "Back & Biceps",
+                description: "Focus on pulling movements to strengthen your back and biceps.",
+                exercises: [
+                    { name: "Pull-ups (or Lat Pulldowns)", sets: 3, reps: "6-10" },
+                    { name: "Single-Arm Dumbbell Rows", sets: 3, reps: "8-12 (each arm)" },
+                    { name: "Back Extensions", sets: 3, reps: "15" },
+                    { name: "Bicep Curls (Dumbbell)", sets: 3, reps: "10-12" },
+                    { name: "Hammer Curls", sets: 3, reps: "12-15" }
+                ]
+            },
+            // Wednesday (Day 3)
+            {
+                title: "Legs & Core",
+                description: "Build a strong foundation with compound leg and core exercises.",
+                exercises: [
+                    { name: "Goblet Squats", sets: 4, reps: "10-12" },
+                    { name: "Romanian Deadlifts", sets: 3, reps: "12-15" },
+                    { name: "Lunges", sets: 3, reps: "10 (each leg)" },
+                    { name: "Plank", sets: 3, reps: "60 sec hold" },
+                    { name: "Leg Raises", sets: 3, reps: "15-20" }
+                ]
+            },
+            // Thursday (Day 4)
+            {
+                title: "Shoulders & Core",
+                description: "Focus on shoulder definition and core stability.",
+                exercises: [
+                    { name: "Seated Dumbbell Press", sets: 4, reps: "8-12" },
+                    { name: "Lateral Raises", sets: 3, reps: "12-15" },
+                    { name: "Front Raises", sets: 3, reps: "12-15" },
+                    { name: "Russian Twists", sets: 3, reps: "20 (each side)" },
+                    { name: "Bicycle Crunches", sets: 3, reps: "30 (total)" }
+                ]
+            },
+            // Friday (Day 5)
+            {
+                title: "Full Body Workout",
+                description: "A balanced, full-body routine to hit all major muscle groups.",
+                exercises: [
+                    { name: "Dumbbell Squats", sets: 3, reps: "10-12" },
+                    { name: "Push-ups", sets: 3, reps: "Max" },
+                    { name: "Dumbbell Rows", sets: 3, reps: "10 (each arm)" },
+                    { name: "Overhead Press", sets: 3, reps: "8-12" },
+                    { name: "Plank", sets: 3, reps: "60 sec hold" }
+                ]
+            },
+            // Saturday (Day 6)
+            {
+                title: "Cardio & Core",
+                description: "Get your heart rate up and finish with a strong core circuit.",
+                exercises: [
+                    { name: "Running or Cycling", sets: 1, reps: "20-30 min" },
+                    { name: "Mountain Climbers", sets: 3, reps: "45 sec" },
+                    { name: "V-Ups", sets: 3, reps: "15" },
+                    { name: "Flutter Kicks", sets: 3, reps: "45 sec" }
+                ]
+            }
+        ];
+
+        // ===================================
+        // APP LOGIC
+        // ===================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Element References ---
+            const titleElement = document.getElementById('workout-title');
+            const descriptionElement = document.getElementById('workout-description');
+            const exerciseListElement = document.getElementById('exercise-list');
+            const timerDisplay = document.getElementById('timer-display');
+            const startTimerBtn = document.getElementById('start-timer-btn');
+            const completeWorkoutBtn = document.getElementById('complete-workout-btn');
+
+            let timerInterval = null;
+            let timeRemaining = 60; // 60-second rest timer
+
+            // --- 1. Load Today's Workout ---
+            function loadWorkout() {
+                const today = new Date();
+                const dayIndex = today.getDay(); // 0 = Sunday, 1 = Monday, ...
+                const todaysWorkout = workoutDatabase[dayIndex];
+
+                // Set title and description
+                titleElement.textContent = todaysWorkout.title;
+                descriptionElement.textContent = todaysWorkout.description;
+
+                // Clear loading text
+                exerciseListElement.innerHTML = '';
+
+                // Populate exercise list
+                todaysWorkout.exercises.forEach((ex, index) => {
+                    const li = document.createElement('li');
+                    li.className = 'p-6 flex items-center justify-between';
+                    li.dataset.index = index;
+
+                    li.innerHTML = `
+                        <div class="flex items-center space-x-4">
+                            <button class="toggle-complete-btn w-8 h-8 flex-shrink-0 rounded-full border-2 border-gray-600 hover:border-green-500 transition-colors flex items-center justify-center">
+                                <svg class="check-icon w-4 h-4 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </button>
+                            <span class="font-bold text-lg text-white">${ex.name}</span>
+                        </div>
+                        <span class="text-md text-gray-400">${ex.sets} Sets x ${ex.reps} Reps</span>
+                    `;
+                    exerciseListElement.appendChild(li);
+                });
+            }
+
+            // --- 2. Timer Logic ---
+            function startTimer() {
+                if (timerInterval) clearInterval(timerInterval); // Clear any existing timer
+
+                timeRemaining = 60;
+                timerDisplay.textContent = '01:00';
+                startTimerBtn.disabled = true;
+                startTimerBtn.textContent = 'Resting...';
+
+                timerInterval = setInterval(() => {
+                    timeRemaining--;
+                    const minutes = String(Math.floor(timeRemaining / 60)).padStart(2, '0');
+                    const seconds = String(timeRemaining % 60).padStart(2, '0');
+                    timerDisplay.textContent = `${minutes}:${seconds}`;
+
+                    if (timeRemaining <= 0) {
+                        clearInterval(timerInterval);
+                        timerDisplay.textContent = '01:00';
+                        startTimerBtn.disabled = false;
+                        startTimerBtn.textContent = 'Start Rest';
+                        // Optional: Play a sound
+                        // new Audio('path/to/alert.mp3').play();
+                    }
+                }, 1000);
+            }
+
+            // --- 3. Interaction Logic ---
+            
+            // Event delegation for exercise checkmarks
+            exerciseListElement.addEventListener('click', (e) => {
+                const button = e.target.closest('.toggle-complete-btn');
+                if (button) {
+                    button.classList.toggle('bg-green-500');
+                    button.classList.toggle('border-gray-600');
+                    button.classList.toggle('border-green-500');
+                    
+                    const checkIcon = button.querySelector('.check-icon');
+                    checkIcon.classList.toggle('hidden');
+
+                    const textSpan = button.nextElementSibling;
+                    textSpan.classList.toggle('text-gray-500');
+                    textSpan.classList.toggle('line-through');
+                }
+            });
+
+            // Start timer button
+            startTimerBtn.addEventListener('click', startTimer);
+
+            // Complete workout button
+            completeWorkoutBtn.addEventListener('click', () => {
+                // Check if all exercises are done
+                const allButtons = exerciseListElement.querySelectorAll('.toggle-complete-btn');
+                const allDone = [...allButtons].every(btn => btn.classList.contains('bg-green-500'));
+
+                if (allDone) {
+                    completeWorkoutBtn.textContent = 'Workout Complete!';
+                    completeWorkoutBtn.classList.add('bg-green-600', 'hover:bg-green-600');
+                    completeWorkoutBtn.classList.remove('bg-indigo-600', 'glow-button');
+                    completeWorkoutBtn.disabled = true;
+                } else {
+                    alert('Please complete all exercises before marking the workout as done.');
+                }
+            });
+
+            // --- Initial Load ---
+            loadWorkout();
+        });
+    </script>
+</body>
+</html>

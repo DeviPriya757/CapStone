@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlay - Yoga Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+        }
+        .glass-card {
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Style for the asana list items */
+        .asana-item {
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .asana-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #4f46e5;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto px-6 py-2 relative flex justify-center items-center">
+            <a href="App.html" class="inline-flex items-center text-3xl font-bold gradient-text">
+                <svg class="w-9 h-9 mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4f46e5"></stop>
+                            <stop offset="100%" style="stop-color:#ec4899"></stop>
+                        </linearGradient>
+                    </defs>
+                    <path d="M20.88 7.33L13.12 2.25C12.42 1.8 11.58 1.8 10.88 2.25L3.12 7.33C2.42 7.78 2 8.59 2 9.44V14.56C2 15.41 2.42 16.22 3.12 16.67L10.88 21.75C11.58 22.2 12.42 22.2 13.12 21.75L20.88 16.67C21.58 16.22 22 15.41 22 14.56V9.44C22 8.59 21.58 7.78 20.88 7.33ZM10 11V8L14 10L10 12V15L14 13L16 14.5" stroke="url(#iconGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>FitPlay</span>
+            </a>
+        </div>
+    </div>
+    
+    <main class="container mx-auto px-6 pt-24">
+        <section id="yoga-hero">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+                    Yoga <span class="gradient-text">Library</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
+                    Explore foundational asanas to build your practice.
+                </p>
+                 <a href="AppSports.html" class="inline-block mt-8 text-indigo-400 hover:underline">&larr; Back to Sports Zone</a>
+            </div>
+        </section>
+
+        <section class="py-20">
+            <div id="asana-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                </div>
+        </section>
+
+    </main>
+
+    <div id="asana-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div id="modal-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        
+        <div class="glass-card rounded-2xl w-full max-w-5xl relative z-10 overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-4 flex justify-between items-center border-b border-white/10">
+                <h3 id="modal-title" class="text-2xl font-bold gradient-text">Asana Name</h3>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-white p-2 bg-white/5 hover:bg-white/10 rounded-full transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                
+                <div class="aspect-video w-full rounded-lg overflow-hidden border border-white/10 bg-black">
+                    <video id="modal-video" src="" controls class="w-full h-full" playsinline>
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold mb-3 text-white">How to Perform:</h4>
+                    <div id="modal-steps" class="space-y-2 text-gray-300">
+                        </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-semibold mb-3 text-white">Benefits:</h4>
+                    <ul id="modal-benefits" class="list-disc list-inside space-y-1 text-gray-300">
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="border-t border-gray-800 mt-20">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+            <p>&copy; 2025 FitPlay. All rights reserved. A conceptual design.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===================================
+        // YOGA ASANA DATABASE
+        // ===================================
+        const yogaDatabase = [
+            {
+                name: "Downward-Facing Dog",
+                sanskrit: "Adho Mukha Svanasana",
+                videoUrl: "videos/yoga/downward-dog.mp4", // <-- REPLACE THIS
+                steps: [
+                    "1. Start on all fours with your wrists under your shoulders and knees under your hips.",
+                    "2. Tuck your toes and lift your hips up and back, forming an inverted 'V' shape.",
+                    "3. Press your hands firmly into the mat and spread your fingers.",
+                    "4. Let your head hang loosely and gaze towards your navel or knees.",
+                    "5. Keep a slight bend in your knees if your hamstrings are tight."
+                ],
+                benefits: [
+                    "Stretches the hamstrings, calves, and shoulders.",
+                    "Builds upper body and arm strength.",
+                    "Calms the mind and helps relieve stress."
+                ]
+            },
+            {
+                name: "Mountain Pose",
+                sanskrit: "Tadasana",
+                videoUrl: "videos/yoga/mountain-pose.mp4", // <-- REPLACE THIS
+                steps: [
+                    "1. Stand tall with your feet together or hip-width apart.",
+                    "2. Press down through all four corners of your feet.",
+                    "3. Engage your thigh muscles and draw your tailbone down.",
+                    "4. Relax your shoulders down and back, away from your ears.",
+                    "5. Keep your head level and gaze forward. Breathe deeply."
+                ],
+                benefits: [
+                    "Improves posture and body awareness.",
+                    "Strengthens thighs, knees, and ankles.",
+                    "Firms the abdomen and buttocks."
+                ]
+            },
+            {
+                name: "Warrior I",
+                sanskrit: "Virabhadrasana I",
+                videoUrl: "videos/yoga/warrior-1.mp4", // <-- REPLACE THIS
+                steps: [
+                    "1. Step one foot back about 3-4 feet, planting the back foot flat at a 45-degree angle.",
+                    "2. Bend your front knee to 90 degrees, directly over your ankle.",
+                    "3. Square your hips to face forward.",
+                    "4. Inhale and raise your arms overhead, palms facing each other or touching.",
+                    "5. Gaze up at your thumbs and hold the pose."
+                ],
+                benefits: [
+                    "Stretches the chest, shoulders, and hips.",
+                    "Strengthens legs, back, and arms.",
+                    "Improves balance and concentration."
+                ]
+            },
+            {
+                name: "Warrior II",
+                sanskrit: "Virabhadrasana II",
+                videoUrl: "videos/yoga/warrior-2.mp4", // <-- REPLACE THIS
+                steps: [
+                    "1. From a wide-legged stance, turn your right foot out 90 degrees and your left foot in slightly.",
+                    "2. Bend your right knee over your right ankle.",
+                    "3. Raise your arms parallel to the floor, reaching out in opposite directions.",
+                    "4. Turn your head to gaze over your right fingertips.",
+                    "5. Keep your torso balanced between your legs."
+                ],
+                benefits: [
+                    "Strengthens and stretches the legs and ankles.",
+                    "Opens the hips and shoulders.",
+                    "Builds stamina and improves concentration."
+                ]
+            },
+            {
+                name: "Triangle Pose",
+                sanskrit: "Trikonasana",
+                videoUrl: "videos/yoga/triangle-pose.mp4", // <-- REPLACE THIS
+                steps: [
+                    "1. Start with a wide-legged stance, feet parallel.",
+                    "2. Turn your right foot out 90 degrees and your left foot in slightly.",
+                    "3. Hinge at your right hip, reaching forward with your right arm.",
+                    "4. Lower your right hand to your shin, ankle, or the floor.",
+                    "5. Extend your left arm up to the sky, opening your chest. Gaze up at your left hand."
+                ],
+                benefits: [
+                    "Stretches hamstrings, hips, and groin.",
+                    "Opens the chest and shoulders.",
+                    "Stimulates abdominal organs."
+                ]
+            },
+            {
+                name: "Child's Pose",
+                sanskrit: "Balasana",
+                videoUrl: "videos/yoga/childs-pose.mp4", // <-- REPLACE THIS
+                steps: [
+                    "1. Kneel on the floor with your big toes touching.",
+                    "2. Sit back on your heels and separate your knees about hip-width apart.",
+                    "3. Exhale and fold forward, resting your torso between your thighs.",
+                    "4. Rest your forehead on the mat and extend your arms forward or rest them alongside your body, palms up.",
+                    "5. Breathe deeply and relax."
+                ],
+                benefits: [
+                    "A gentle, calming resting pose.",
+                    "Gently stretches the back, hips, and ankles.",
+                    "Relieves stress and fatigue."
+                ]
+            },
+            {
+                name: "Cobra Pose",
+                sanskrit: "Bhujangasana",
+                videoUrl: "videos/yoga/cobra-pose.mp4", // <-- REPLACE THIS
+                steps: [
+                    "1. Lie on your stomach with your forehead on the mat and hands under your shoulders.",
+                    "2. Press the tops of your feet and your pubic bone firmly into the floor.",
+                    "3. Inhale and lift your chest off the floor, keeping your lower ribs on the ground.",
+                    "4. Roll your shoulders back and down, and keep your elbows tucked in.",
+                    "5. Gaze gently forward or slightly upward."
+                ],
+                benefits: [
+                    "Strengthens the spine and back muscles.",
+                    "Stretches the chest, shoulders, and abdomen.",
+                    "Helps relieve stress and fatigue."
+                ]
+            },
+            {
+                name: "Tree Pose",
+                sanskrit: "Vrksasana",
+                videoUrl: "videos/yoga/tree-pose.mp4", // <-- REPLACE THIS
+                steps: [
+                    "1. Stand tall in Mountain Pose. Shift your weight onto your left leg.",
+                    "2. Bend your right knee and place your right foot on your inner left ankle, calf, or thigh (avoid the knee joint).",
+                    "3. Press your foot into your leg and your leg back into your foot.",
+                    "4. Bring your hands to your heart center in a prayer position.",
+                    "5. Find a non-moving spot to focus on to maintain your balance."
+                ],
+                benefits: [
+                    "Improves balance, posture, and concentration.",
+                    "Strengthens thighs, calves, and ankles.",
+                    "Stretches the inner thighs and groin."
+                ]
+            },
+            {
+                name: "Bridge Pose",
+                sanskrit: "Setu Bandhasana",
+                videoUrl: "videos/yoga/bridge-pose.mp4", // <-- REPLACE THIS
+                steps: [
+                    "1. Lie on your back with your knees bent and feet flat on the floor, hip-width apart.",
+                    "2. Place your arms alongside your body, palms down.",
+                    "3. Press into your feet and arms to lift your hips off the floor.",
+                    "4. Clasp your hands together underneath your back and roll your shoulders under you.",
+                    "5. Keep your thighs and feet parallel. Hold and breathe."
+                ],
+                benefits: [
+                    "Stretches the chest, neck, and spine.",
+                    "Strengthens the back, buttocks, and hamstrings.",
+                    "Calms the brain and can reduce anxiety."
+                ]
+            },
+            {
+                name: "Corpse Pose",
+                sanskrit: "Savasana",
+                videoUrl: "videos/yoga/savasana.mp4", // <-- REPLACE THIS
+                steps: [
+                    "1. Lie flat on your back with your legs straight and arms alongside your body, palms facing up.",
+                    "2. Let your feet and knees fall open naturally.",
+                    "3. Close your eyes and allow your body to become heavy.",
+                    "4. Focus on your breath, letting go of any tension.",
+                    "5. Stay in this pose for 5-10 minutes."
+                ],
+                benefits: [
+                    "Promotes deep rest and relaxation.",
+                    "Calms the mind and reduces stress, fatigue, and anxiety.",
+                    "Allows the body to absorb the benefits of the practice."
+                ]
+            }
+        ];
+
+        // ===================================
+        // APP LOGIC
+        // ===================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const asanaListContainer = document.getElementById('asana-list');
+            const modal = document.getElementById('asana-modal');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            
+            const modalTitle = document.getElementById('modal-title');
+            const modalVideo = document.getElementById('modal-video'); // <-- Changed from image
+            const modalSteps = document.getElementById('modal-steps');
+            const modalBenefits = document.getElementById('modal-benefits');
+
+            // --- Function to open the modal ---
+            function openModal(asana) {
+                modalTitle.textContent = `${asana.name} (${asana.sanskrit})`;
+                
+                // *** UPDATED: Set video source and play ***
+                if (asana.videoUrl) {
+                    modalVideo.src = asana.videoUrl;
+                    modalVideo.play().catch(e => console.log("Autoplay was prevented."));
+                } else {
+                    modalVideo.src = ""; // Clear src if no video
+                }
+                
+                // Populate steps
+                modalSteps.innerHTML = ''; // Clear old steps
+                asana.steps.forEach(step => {
+                    const p = document.createElement('p');
+                    p.textContent = step;
+                    modalSteps.appendChild(p);
+                });
+
+                // Populate benefits
+                modalBenefits.innerHTML = ''; // Clear old benefits
+                asana.benefits.forEach(benefit => {
+                    const li = document.createElement('li');
+                    li.textContent = benefit;
+                    modalBenefits.appendChild(li);
+                });
+
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+
+            // --- Function to close the modal ---
+            function closeModal() {
+                modal.classList.add('hidden');
+                document.body.style.overflow = ''; // Restore scrolling
+                
+                // *** UPDATED: Pause video and clear src ***
+                modalVideo.pause();
+                modalVideo.src = "";
+            }
+
+            // --- Render the list of asanas on page load ---
+            function renderAsanaList() {
+                if (!asanaListContainer) return;
+
+                yogaDatabase.forEach(asana => {
+                    const div = document.createElement('div');
+                    div.className = 'asana-item glass-card p-6 rounded-2xl border-2 border-transparent';
+                    div.innerHTML = `
+                        <h3 class="text-xl font-bold text-white mb-2">${asana.name}</h3>
+                        <p class="text-sm text-gray-400 italic">${asana.sanskrit}</p>
+                    `;
+                    // Add click listener to open the modal with the correct data
+                    div.addEventListener('click', () => {
+                        openModal(asana);
+                    });
+                    asanaListContainer.appendChild(div);
+                });
+            }
+
+            // --- Add Event Listeners ---
+            closeModalBtn.addEventListener('click', closeModal);
+            modalBackdrop.addEventListener('click', closeModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            // Initial render
+            renderAsanaList();
+        });
+    </script>
+</body>
+</html>

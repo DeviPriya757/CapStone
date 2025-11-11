@@ -14,180 +14,236 @@
             background-color: #0a0a0a;
             color: #f5f5f5;
         }
-        .glass-card {
-            background: rgba(23, 23, 23, 0.6);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
         .gradient-text {
             background: linear-gradient(90deg, #4f46e5, #ec4899);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        /* Custom scrollbar for the list if needed */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #171717;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased min-h-screen flex flex-col">
 
-    <div class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-gray-800">
-        <div class="container mx-auto px-6 py-2 relative flex justify-center items-center">
-            <a href="App.html" class="inline-flex items-center text-3xl font-bold gradient-text">
-                <svg class="w-9 h-9 mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div class="fixed top-0 left-0 right-0 z-40 bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-3 relative flex justify-between items-center">
+            <a href="App.html" class="inline-flex items-center text-2xl font-bold gradient-text">
+                <svg class="w-8 h-8 mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.88 7.33L13.12 2.25C12.42 1.8 11.58 1.8 10.88 2.25L3.12 7.33C2.42 7.78 2 8.59 2 9.44V14.56C2 15.41 2.42 16.22 3.12 16.67L10.88 21.75C11.58 22.2 12.42 22.2 13.12 21.75L20.88 16.67C21.58 16.22 22 15.41 22 14.56V9.44C22 8.59 21.58 7.78 20.88 7.33ZM10 11V8L14 10L10 12V15L14 13L16 14.5" stroke="url(#iconGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <defs>
                         <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" style="stop-color:#4f46e5"></stop>
                             <stop offset="100%" style="stop-color:#ec4899"></stop>
                         </linearGradient>
                     </defs>
-                    <path d="M20.88 7.33L13.12 2.25C12.42 1.8 11.58 1.8 10.88 2.25L3.12 7.33C2.42 7.78 2 8.59 2 9.44V14.56C2 15.41 2.42 16.22 3.12 16.67L10.88 21.75C11.58 22.2 12.42 22.2 13.12 21.75L20.88 16.67C21.58 16.22 22 15.41 22 14.56V9.44C22 8.59 21.58 7.78 20.88 7.33ZM10 11V8L14 10L10 12V15L14 13L16 14.5" stroke="url(#iconGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <span>FitPlay</span>
             </a>
+            <a href="AppFitness.html" class="text-sm text-gray-400 hover:text-white transition-colors">Back to Fitness Zone &rarr;</a>
         </div>
     </div>
     
-    <main class="container mx-auto px-6 pt-24">
-        <section id="library-hero">
-            <div class="text-center">
-                <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
-                    Workout <span class="gradient-text">Library</span>
-                </h1>
-                <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
-                    Browse 100+ exercises categorized by muscle group to build your perfect workout.
-                </p>
-                <a href="AppFitness.html" class="inline-block mt-8 text-indigo-400 hover:underline">&larr; Back to Fitness Zone</a>
+    <main class="container mx-auto px-6 pt-28 pb-12 flex-grow">
+        
+        <div class="max-w-4xl mx-auto text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                Workout <span class="gradient-text">Library</span>
+            </h1>
+            
+            <div class="relative max-w-xl mx-auto">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <input type="text" id="searchInput" placeholder="Search exercises (e.g., 'Chest', 'Squat')..." 
+                    class="w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-lg placeholder-gray-500 transition-all">
             </div>
-        </section>
+        </div>
 
-        <section class="py-20 space-y-12">
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-pink-500 pl-4">Chest</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li>Barbell Bench Press</li>
-                    <li>Dumbbell Bench Press</li>
-                    <li>Incline Bench Press</li>
-                    <li>Decline Bench Press</li>
-                    <li>Push-ups</li>
-                    <li>Chest Dips</li>
-                    <li>Cable Crossover</li>
-                    <li>Dumbbell Flyes</li>
-                    <li>Incline Dumbbell Flyes</li>
-                    <li>Machine Chest Press</li>
-                    <li>Pec Deck Machine</li>
-                    <li>Svend Press</li>
-                </ul>
+        <div class="max-w-4xl mx-auto">
+            <div id="exerciseList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                </div>
+            
+            <div id="noResults" class="hidden text-center py-12 text-gray-500">
+                No exercises found matching your search.
             </div>
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-indigo-500 pl-4">Back</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li>Deadlift</li>
-                    <li>Pull-ups</li>
-                    <li>Chin-ups</li>
-                    <li>Bent-over Rows</li>
-                    <li>T-Bar Rows</li>
-                    <li>Seated Cable Rows</li>
-                    <li>Lat Pulldowns</li>
-                    <li>Single-Arm Dumbbell Rows</li>
-                    <li>Good Mornings</li>
-                    <li>Back Extensions</li>
-                    <li>Renegade Rows</li>
-                    <li>Face Pulls</li>
-                </ul>
-            </div>
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-teal-500 pl-4">Legs</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li>Barbell Squats</li>
-                    <li>Goblet Squats</li>
-                    <li>Front Squats</li>
-                    <li>Lunges</li>
-                    <li>Leg Press</li>
-                    <li>Romanian Deadlifts</li>
-                    <li>Leg Curls</li>
-                    <li>Leg Extensions</li>
-                    <li>Calf Raises</li>
-                    <li>Box Jumps</li>
-                    <li>Bulgarian Split Squats</li>
-                    <li>Hip Thrusts</li>
-                    <li>Step-ups</li>
-                    <li>Pistol Squats</li>
-                </ul>
-            </div>
-             <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-yellow-500 pl-4">Shoulders</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li>Overhead Press (Barbell)</li>
-                    <li>Seated Dumbbell Press</li>
-                    <li>Arnold Press</li>
-                    <li>Lateral Raises</li>
-                    <li>Front Raises</li>
-                    <li>Bent-over Reverse Flyes</li>
-                    <li>Upright Rows</li>
-                    <li>Face Pulls</li>
-                    <li>Shrugs (Barbell/Dumbbell)</li>
-                    <li>Pike Push-ups</li>
-                    <li>Handstand Push-ups</li>
-                    <li>Landmine Press</li>
-                </ul>
-            </div>
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-red-500 pl-4">Arms (Biceps & Triceps)</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li>Bicep Curls (Barbell)</li>
-                    <li>Dumbbell Hammer Curls</li>
-                    <li>Concentration Curls</li>
-                    <li>Preacher Curls</li>
-                    <li>Cable Curls</li>
-                    <li>Chin-ups</li>
-                    <li>Tricep Dips</li>
-                    <li>Skull Crushers</li>
-                    <li>Tricep Pushdowns</li>
-                    <li>Overhead Tricep Extensions</li>
-                    <li>Close-Grip Bench Press</li>
-                    <li>Diamond Push-ups</li>
-                </ul>
-            </div>
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-green-500 pl-4">Core</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li>Plank</li>
-                    <li>Crunches</li>
-                    <li>Leg Raises</li>
-                    <li>Russian Twists</li>
-                    <li>Bicycle Crunches</li>
-                    <li>Hanging Knee Raises</li>
-                    <li>Ab Rollouts</li>
-                    <li>Side Plank</li>
-                    <li>V-Ups</li>
-                    <li>Mountain Climbers</li>
-                    <li>Flutter Kicks</li>
-                    <li>Hollow Body Hold</li>
-                </ul>
-            </div>
-            <div class="glass-card p-8 rounded-2xl">
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-purple-500 pl-4">Full Body & Cardio</h2>
-                <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-gray-300">
-                    <li>Burpees</li>
-                    <li>Jumping Jacks</li>
-                    <li>High Knees</li>
-                    <li>Kettlebell Swings</li>
-                    <li>Box Jips</li>
-                    <li>Battle Ropes</li>
-                    <li>Thrusters</li>
-                    <li>Farmer's Walk</li>
-                    <li>Clean and Jerk</li>
-                    <li>Snatch</li>
-                    <li>Rowing Machine</li>
-                    <li>Running</li>
-                </ul>
-            </div>
-        </section>
+        </div>
+
     </main>
 
-    <footer class="border-t border-gray-800 mt-20">
-        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
-            <p>&copy; 2025 FitPlay. All rights reserved. A conceptual design.</p>
+    <div id="videoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" id="modalBackdrop"></div>
+        
+        <div class="bg-[#1a1a1a] rounded-2xl border border-white/10 shadow-2xl w-full max-w-3xl relative z-10 overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-4 md:p-6 border-b border-white/5 flex justify-between items-center">
+                <h3 id="modalTitle" class="text-xl md:text-2xl font-bold gradient-text">Exercise Name</h3>
+                <button id="closeModal" class="text-gray-400 hover:text-white p-2 bg-white/5 hover:bg-white/10 rounded-full transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="bg-black aspect-video w-full relative flex items-center justify-center">
+                 <video id="modalVideo" controls class="w-full h-full" playsinline>
+                     Your browser does not support the video tag.
+                 </video>
+                 <div id="videoPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-gray-500 bg-neutral-900 hidden">
+                     <svg class="w-16 h-16 mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                     <p>Video coming soon</p>
+                 </div>
+            </div>
+            
+            <div class="p-6 bg-[#111] text-gray-400 text-sm">
+                <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-white/10 text-white text-xs font-medium mb-2">Category</span>
+                <p>Performing this exercise correctly is key to avoiding injury and maximizing results. Watch the video carefully for proper form.</p>
+            </div>
         </div>
+    </div>
+
+    <footer class="border-t border-white/5 py-6 text-center text-gray-500 text-sm">
+        <p>&copy; 2025 FitPlay. All rights reserved.</p>
     </footer>
 
+    <script>
+        // =========================================
+        // EXERCISE DATABASE - ADD YOUR VIDEO PATHS HERE
+        // =========================================
+        const exerciseDatabase = [
+            { name: "Bench Triceps Dips", category: "Arms", videoUrl: "videos/male-Bodyweight-bench-dips-front.mp4" }, 
+            { name: "Side Plank Hold", category: "Core", videoUrl: "Videos/male-bodyweight-elbow-side-plank-front.mp4" },
+            { name: "Basic Plank Side", category: "Core", videoUrl: "Videos/male-bodyweight-hand-plank-side_GnZ2NZh.mp4" },
+            { name: "Dumbbell Goblet Squat", category: "Legs", videoUrl: "Videos/male-dumbbell-goblet-squat-front.mp4" },
+            { name: "Seated Hammer Curls", category: "Arms", videoUrl: "Videos/male-Dumbbells-dumbbell-incline-curl-front.mp4" },
+            { name: "Dumbbell Preacher Curls", category: "Arms", videoUrl: "Videos/male-Dumbbells-dumbbell-preacher-curl-side.mp4" },
+            { name: "Single-Arm Dumbbell Row", category: "Back", videoUrl: "Videos/male-Dumbbells-dumbbell-row-unilateral-side.mp4" },
+            { name: "Seated Dumbbell Wrist Curls", category: "Arms", videoUrl: "Videos/male-Dumbbells-dumbbell-wrist-curl-side.mp4" },
+            { name: "Seated Dumbbell Press", category: "Shoulders", videoUrl: "Videos/male-dumbbell-seated-overhead-press-front.mp4" },
+            { name: "Weighted Superman", category: "Core", videoUrl: "Videos/male-Dumbbells-superman-hold-side.mp4" },
+            { name: "Lying leg Curls", category: "Legs", videoUrl: "Videos/male-machine-hamstring-curl-side.mp4" },
+            { name: "Cable Triceps Pushdown", category: "Arms", videoUrl: "Videos/male-Machine-machine-face-pulls-front.mp4" },
+            { name: "Machine Chest Press", category: "Chest", videoUrl: "Videos/male-Machine-machine-reverse-fly-side.mp4" },
+            { name: "Machine Calf Raise", category: "Legs", videoUrl: "Videos/male-machine-standing-calf-raises-front.mp4" },
+        ];
+
+        // =========================================
+        // APP LOGIC
+        // =========================================
+        const exerciseListEl = document.getElementById('exerciseList');
+        const searchInputEl = document.getElementById('searchInput');
+        const noResultsEl = document.getElementById('noResults');
+        const videoModalEl = document.getElementById('videoModal');
+        const modalTitleEl = document.getElementById('modalTitle');
+        const modalCategoryEl = document.getElementById('modalCategory');
+        const modalVideoEl = document.getElementById('modalVideo');
+        const videoPlaceholderEl = document.getElementById('videoPlaceholder');
+        const closeModalBtn = document.getElementById('closeModal');
+        const modalBackdropEl = document.getElementById('modalBackdrop');
+
+        // Color mapping for categories to keep some visual distinction
+        const categoryColors = {
+            'Chest': 'bg-pink-500/20 text-pink-300',
+            'Chest & Shoulders': 'bg-pink-500/20 text-pink-300', // Added this
+            'Back': 'bg-indigo-500/20 text-indigo-300',
+            'Legs': 'bg-teal-500/20 text-teal-300',
+            'Shoulders': 'bg-yellow-500/20 text-yellow-300',
+            'Arms': 'bg-red-500/20 text-red-300',
+            'Core': 'bg-green-500/20 text-green-300',
+            'Cardio': 'bg-purple-500/20 text-purple-300',
+            'Full Body': 'bg-purple-500/20 text-purple-300'
+        };
+
+        function renderExercises(exercisesToRender) {
+            exerciseListEl.innerHTML = '';
+            if (exercisesToRender.length === 0) {
+                noResultsEl.classList.remove('hidden');
+                return;
+            }
+            noResultsEl.classList.add('hidden');
+
+            exercisesToRender.forEach(ex => {
+                const item = document.createElement('div');
+                item.className = 'group flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 border border-white/5 hover:border-indigo-500/50 rounded-xl cursor-pointer transition-all duration-200';
+                item.onclick = () => openModal(ex);
+
+                const colorClass = categoryColors[ex.category] || 'bg-gray-500/20 text-gray-300';
+
+                item.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-black/50 flex items-center justify-center group-hover:bg-indigo-600 transition-colors">
+                            <svg class="w-5 h-5 text-gray-300 group-hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="font-medium text-lg">${ex.name}</span>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md ${colorClass}">
+                        ${ex.category}
+                    </span>
+                `;
+                exerciseListEl.appendChild(item);
+            });
+        }
+
+        function openModal(exercise) {
+            modalTitleEl.textContent = exercise.name;
+            modalCategoryEl.textContent = exercise.category;
+            // Apply category color to the modal tag
+            modalCategoryEl.className = `inline-block px-3 py-1 rounded-full text-xs font-medium mb-2 ${categoryColors[exercise.category] || 'bg-gray-700 text-gray-300'}`;
+
+            if (exercise.videoUrl) {
+                modalVideoEl.src = exercise.videoUrl;
+                modalVideoEl.classList.remove('hidden');
+                videoPlaceholderEl.classList.add('hidden');
+                // Auto-play when modal opens (optional, can remove 'autoplay')
+                modalVideoEl.play().catch(e => console.log("Autoplay was prevented.")); 
+            } else {
+                modalVideoEl.pause();
+                modalVideoEl.src = "";
+                modalVideoEl.classList.add('hidden');
+                videoPlaceholderEl.classList.remove('hidden');
+            }
+            videoModalEl.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            videoModalEl.classList.add('hidden');
+            modalVideoEl.pause();
+            modalVideoEl.src = ""; // Clear source to stop loading
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        // Event Listeners
+        searchInputEl.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const filtered = exerciseDatabase.filter(ex => 
+                ex.name.toLowerCase().includes(query) || 
+                ex.category.toLowerCase().includes(query)
+            );
+            renderExercises(filtered);
+        });
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modalBackdropEl.addEventListener('click', closeModal);
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !videoModalEl.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Initial Render
+        renderExercises(exerciseDatabase);
+    </script>
 </body>
 </html>

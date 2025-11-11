@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlay - Progress Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script> <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+        }
+        .glass-card {
+            background: rgba(23, 23, 23, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-button {
+            box-shadow: 0 0 5px #4f46e5, 0 0 15px #4f46e5, 0 0 25px #ec4899;
+        }
+        /* Style for the graph canvas */
+        .chart-container {
+            height: 400px;
+            width: 100%;
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto px-6 py-2 relative flex justify-center items-center">
+            <a href="App.html" class="inline-flex items-center text-3xl font-bold gradient-text">
+                <svg class="w-9 h-9 mr-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4f46e5"></stop>
+                            <stop offset="100%" style="stop-color:#ec4899"></stop>
+                        </linearGradient>
+                    </defs>
+                    <path d="M20.88 7.33L13.12 2.25C12.42 1.8 11.58 1.8 10.88 2.25L3.12 7.33C2.42 7.78 2 8.59 2 9.44V14.56C2 15.41 2.42 16.22 3.12 16.67L10.88 21.75C11.58 22.2 12.42 22.2 13.12 21.75L20.88 16.67C21.58 16.22 22 15.41 22 14.56V9.44C22 8.59 21.58 7.78 20.88 7.33ZM10 11V8L14 10L10 12V15L14 13L16 14.5" stroke="url(#iconGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>FitPlay</span>
+            </a>
+            <a href="App.html" class="absolute left-6 top-1/2 -translate-y-1/2 text-indigo-400 hover:underline">&larr; Back to Home Page</a>
+        </div>
+    </div>
+    
+    <main class="container mx-auto px-6 pt-24">
+        <section id="tracker-hero" class="text-center mb-12">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+                Progress <span class="gradient-text">Tracker</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
+                Log your weight and strength gains to visualize your journey.
+            </p>
+        </section>
+
+        <section class="py-10 grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            <form id="weight-form" class="glass-card p-6 rounded-2xl">
+                <h2 class="text-2xl font-bold mb-4 text-white">Log Your Weight</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="weight-date" class="block text-sm font-medium text-gray-300 mb-1">Date</label>
+                        <input type="date" id="weight-date" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label for="weight-input" class="block text-sm font-medium text-gray-300 mb-1">Weight (in kg or lbs)</label>
+                        <input type="number" step="0.1" id="weight-input" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g., 75.5">
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white font-semibold py-3 px-5 rounded-lg hover:bg-indigo-700 transition-colors glow-button">Save Weight</button>
+                </div>
+            </form>
+
+            <form id="strength-form" class="glass-card p-6 rounded-2xl">
+                <h2 class="text-2xl font-bold mb-4 text-white">Log a Strength Gain</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="strength-date" class="block text-sm font-medium text-gray-300 mb-1">Date</label>
+                        <input type="date" id="strength-date" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                    </div>
+                    <div>
+                        <label for="exercise-input" class="block text-sm font-medium text-gray-300 mb-1">Exercise</label>
+                        <input type="text" id="exercise-input" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="e.g., Bench Press">
+                    </div>
+                    <div>
+                        <label for="strength-weight" class="block text-sm font-medium text-gray-300 mb-1">Weight (in kg or lbs)</label>
+                        <input type="number" step="0.1" id="strength-weight" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="e.g., 60">
+                    </div>
+                    <button type="submit" class="w-full bg-pink-600 text-white font-semibold py-3 px-5 rounded-lg hover:bg-pink-700 transition-colors">Save Strength</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="py-10 max-w-6xl mx-auto">
+            <div class="glass-card rounded-2xl mb-8">
+                <h2 class="text-2xl font-bold p-6 gradient-text">Body Weight Changes</h2>
+                <div class="chart-container">
+                    <canvas id="weightChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl">
+                <h2 class="text-2xl font-bold p-6 gradient-text">Strength Gains</h2>
+                <div class="px-6 pb-4">
+                    <label for="exercise-select" class="block text-sm font-medium text-gray-300 mb-1">Select exercise to view:</label>
+                    <select id="exercise-select" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="strengthChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-gray-800 mt-20">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-500">
+            <p>&copy; 2025 FitPlay. All rights reserved. A conceptual design.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Chart.js Global Config ---
+            Chart.defaults.color = '#9ca3af';
+            Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
+
+            // --- Element References ---
+            const weightForm = document.getElementById('weight-form');
+            const weightDateEl = document.getElementById('weight-date');
+            const weightInputEl = document.getElementById('weight-input');
+
+            const strengthForm = document.getElementById('strength-form');
+            const strengthDateEl = document.getElementById('strength-date');
+            const exerciseInputEl = document.getElementById('exercise-input');
+            const strengthWeightEl = document.getElementById('strength-weight');
+            const exerciseSelectEl = document.getElementById('exercise-select');
+
+            // --- Set Default Dates ---
+            const today = new Date().toISOString().split('T')[0];
+            weightDateEl.value = today;
+            strengthDateEl.value = today;
+
+            // --- Chart Instances ---
+            let weightChartInstance = null;
+            let strengthChartInstance = null;
+
+            // ==================================
+            // WEIGHT TRACKER
+            // ==================================
+
+            async function renderWeightChart() {
+                // 1. Fetch data from our new API server route
+                const response = await fetch('/api/weight');
+                const weightData = await response.json();
+                
+                const ctx = document.getElementById('weightChart').getContext('2d');
+
+                if (weightChartInstance) {
+                    weightChartInstance.destroy();
+                }
+
+                weightChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'Weight',
+                            data: weightData.map(d => ({ x: d.date, y: d.weight })), // Data is already sorted by server
+                            borderColor: '#ec4899', // Pink
+                            backgroundColor: 'rgba(236, 72, 153, 0.2)',
+                            fill: true,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                type: 'time',
+                                time: { unit: 'day' },
+                                title: { display: true, text: 'Date' }
+                            },
+                            y: {
+                                title: { display: true, text: 'Weight' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            weightForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const date = weightDateEl.value;
+                const weight = parseFloat(weightInputEl.value);
+
+                if (!date || !weight) {
+                    alert('Please fill in both date and weight.');
+                    return;
+                }
+                
+                // 2. Send data to our new API server route
+                await fetch('/api/weight', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ date: date, weight: weight }),
+                });
+                
+                renderWeightChart(); // Re-render the chart
+                weightInputEl.value = '';
+            });
+
+            // ==================================
+            // STRENGTH TRACKER
+            // ==================================
+            
+            let allStrengthData = []; // Cache to store all strength data
+
+            async function populateExerciseSelect() {
+                const exerciseNames = [...new Set(allStrengthData.map(d => d.exercise))]; // Get unique names
+                
+                const currentSelection = exerciseSelectEl.value; // Save current selection
+                
+                exerciseSelectEl.innerHTML = '<option value="">-- Select --</option>';
+                exerciseNames.forEach(name => {
+                    const option = document.createElement('option');
+                    option.value = name;
+                    option.textContent = name;
+                    exerciseSelectEl.appendChild(option);
+                });
+
+                exerciseSelectEl.value = currentSelection; // Re-select if possible
+            }
+
+            function renderStrengthChart(exerciseName) {
+                // Filter data for the selected exercise
+                const exerciseData = allStrengthData
+                    .filter(d => d.exercise === exerciseName)
+                    .sort((a, b) => new Date(a.date) - new Date(b.date)); // Sort by date
+
+                const ctx = document.getElementById('strengthChart').getContext('2d');
+
+                if (strengthChartInstance) {
+                    strengthChartInstance.destroy();
+                }
+
+                strengthChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: `Weight Lifted for ${exerciseName}`,
+                            data: exerciseData.map(d => ({ x: d.date, y: d.weight })),
+                            borderColor: '#4f46e5', // Indigo
+                            backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                            fill: true,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                type: 'time',
+                                time: { unit: 'day' },
+                                title: { display: true, text: 'Date' }
+                            },
+                            y: {
+                                title: { display: true, text: 'Weight Lifted' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            strengthForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const date = strengthDateEl.value;
+                const exercise = exerciseInputEl.value.trim();
+                const weight = parseFloat(strengthWeightEl.value);
+
+                if (!date || !exercise || !weight) {
+                    alert('Please fill in all strength fields.');
+                    return;
+                }
+                
+                // 2. Send data to our new API server route
+                await fetch('/api/strength', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ date: date, exercise: exercise, weight: weight }),
+                });
+
+                // 3. Re-fetch all data and update
+                await fetchAllStrengthData(); // This will update the cache
+                
+                exerciseSelectEl.value = exercise; // Auto-select the one just added
+                renderStrengthChart(exercise); // Re-draw the chart
+                
+                exerciseInputEl.value = '';
+                strengthWeightEl.value = '';
+            });
+
+            // Add event listener to the dropdown
+            exerciseSelectEl.addEventListener('change', (e) => {
+                renderStrengthChart(e.target.value);
+            });
+            
+            // --- Helper function to fetch all strength data once ---
+            async function fetchAllStrengthData() {
+                const response = await fetch('/api/strength');
+                allStrengthData = await response.json();
+                populateExerciseSelect();
+            }
+
+            // --- Initial Page Load ---
+            async function init() {
+                await fetchAllStrengthData();
+                renderWeightChart();
+                renderStrengthChart(exerciseSelectEl.value);
+            }
+            
+            init();
+        });
+    </script>
+</body>
+</html>
